@@ -17,9 +17,6 @@ import LayoutProjectMobile from "@/components/LayoutProjectMobile";
 import FaqSection from "@/components/FaqSection";
 import Testimonials from "@/components/Testimonials";
 
-
-
-
 const Page = () => {
   return (
     <div className="tracking-tight">
@@ -37,7 +34,7 @@ const Page = () => {
       <MagnifierTextBlock />
       <FindNearestContact />
       <LayoutProjectMobile />
-      <LayoutProject className="md:block hidden"/>
+      <LayoutProject className="md:block hidden" />
       <BusinessCTASection />
       <ImageMarquee />
       <Testimonials />
