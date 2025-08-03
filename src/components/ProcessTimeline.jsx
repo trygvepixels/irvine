@@ -13,81 +13,87 @@ import {
 
 const steps = [
   {
-    id: '01',
     title: 'Proposal Development',
-    icon: <FaRegFileAlt className="text-white text-2xl" />,
-    color: 'bg-[#0056A3]',
+    description: 'We craft a tailored proposal based on your unique project goals.',
+    icon: <FaRegFileAlt />,
   },
   {
-    id: '02',
     title: 'Design Specification',
-    icon: <FaCode className="text-white text-2xl" />,
-    color: 'bg-[#F26522]',
+    description: 'Defining detailed specs to match your design vision.',
+    icon: <FaCode />,
   },
   {
-    id: '03',
     title: 'Approval Process',
-    icon: <FaClipboardCheck className="text-white text-2xl" />,
-    color: 'bg-[#FFC107]',
+    description: 'Submit designs and prototypes for final client approval.',
+    icon: <FaClipboardCheck />,
   },
   {
-    id: '04',
     title: 'Prototype Development',
-    icon: <FaBed className="text-white text-2xl" />,
-    color: 'bg-[#003F7D]',
+    description: 'Fabricate and refine prototypes for validation.',
+    icon: <FaBed />,
   },
   {
-    id: '05',
     title: 'Material Procurement',
-    icon: <FaMobileAlt className="text-white text-2xl" />,
-    color: 'bg-[#E8501D]',
+    description: 'We source premium materials globally.',
+    icon: <FaMobileAlt />,
   },
   {
-    id: '06',
-    title: 'Production & Quality Check',
-    icon: <FaCogs className="text-white text-2xl" />,
-    color: 'bg-[#D19E00]',
+    title: 'Production & QC',
+    description: 'State-of-the-art production followed by quality inspection.',
+    icon: <FaCogs />,
   },
   {
-    id: '07',
     title: 'Shipping & Delivery',
-    icon: <FaTruck className="text-white text-2xl" />,
-    color: 'bg-[#1F77C0]',
+    description: 'Timely and secure logistics across the globe.',
+    icon: <FaTruck />,
   },
   {
-    id: '08',
     title: 'Post-Delivery Support',
-    icon: <FaUserCog className="text-white text-2xl" />,
-    color: 'bg-[#F26522]',
+    description: 'Continued support and client care.',
+    icon: <FaUserCog />,
   },
 ];
 
 export default function ProcessTimeline() {
   return (
-    <div className="w-full py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-wrap justify-between items-start gap-y-16">
+    <section className="bg-[#f9f9f9] py-28 text-[#002C52] font-sans">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Title */}
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight leading-snug mb-4">
+            Our Process
+          </h2>
+          <p className="text-gray-500 text-base md:text-lg max-w-xl mx-auto">
+            A modern, transparent approach to FF&E delivery — from concept to completion.
+          </p>
+        </div>
+
+        {/* Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-y-20 gap-x-10 relative">
           {steps.map((step, idx) => (
             <div
               key={idx}
-              className="flex flex-col items-center text-center relative w-1/2 sm:w-1/4 px-2"
+              className="flex flex-col items-center text-center group transition-all duration-300 hover:scale-105"
             >
-              <div
-                className={`w-20 h-20 flex items-center justify-center rounded-full ${step.color} shadow-lg mb-4`}
-              >
-                {step.icon}
+              {/* Icon + Number */}
+              <div className="relative mb-6">
+                <div className="w-16 h-16 rounded-full bg-[#FFA137] flex items-center justify-center text-white text-xl shadow-md">
+                  {step.icon}
+                </div>
+                {/* <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-[#FF9D31] text-white text-sm font-bold w-6 h-6 flex items-center justify-center rounded-full shadow">
+                  {idx + 1}
+                </span> */}
               </div>
-              <p className="text-sm font-bold mb-1" style={{ color: step.color.replace('bg-', '#') }}>
-                {step.id}
+
+              {/* Content */}
+              <h4 className="text-lg font-semibold mb-2">{step.title}</h4>
+              <p className="text-sm text-gray-500 max-w-xs">
+                {step.description}
               </p>
-              <p className="text-sm text-gray-700 font-medium">{step.title}</p>
-              {/* {idx !== steps.length - 1 && (
-                <div className="hidden sm:block absolute right-0 top-10 w-full h-1 border-b border-dashed border-gray-300 z-0" />
-              )} */}
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

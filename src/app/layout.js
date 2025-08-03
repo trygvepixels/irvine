@@ -1,8 +1,10 @@
+"use client"
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
- 
+ import { SessionProvider } from "next-auth/react";
+
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -10,18 +12,13 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-export const metadata = {
-  icons: {
-    icon: "/my-app/public/logo.png",
-  },
-  title: "  Irvine Hospitality Group ",
-  description: "Irvine Hospitality Group",
-};
-
+ 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <link rel="icon" href="/my-app/public/logo.png" />
+              <SessionProvider>
+
       <body className={`${poppins.variable} font-sans antialiased`}>
         <Header />
         {children}
@@ -29,6 +26,8 @@ export default function RootLayout({ children }) {
 
 
       </body>
+              </SessionProvider>
+
     </html>
   );
 }

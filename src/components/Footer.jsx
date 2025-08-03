@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import { FaLinkedinIn } from 'react-icons/fa';
+import logo from '@/assets/logo.png';
+
 
 const Footer = () => {
   return (
@@ -8,8 +10,9 @@ const Footer = () => {
 
         {/* Left Logo + Description */}
         <div className="space-y-6">
-          <div className="w-10">
-            {/* <Image src="/logo.svg" alt="Logo" width={40} height={40} /> */}
+          <div className=" flex items-center justify-center">
+            <Image src={logo} alt="Logo" width={60} height={60} />
+            <span className='text-xl font-semibold text-white'>Irvine Hospitality Group</span>
           </div>
           <p className="text-sm">
             Experts in consulting, design & build, FF&E, and post occupancy

@@ -15,12 +15,14 @@ import ClientMarquee from "@/components/ClientMarquee";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import LayoutProjectMobile from "@/components/LayoutProjectMobile";
 import FaqSection from "@/components/FaqSection";
+import Testimonials from "@/components/Testimonials";
+
 
 
 
 const Page = () => {
   return (
-    <div>
+    <div className="tracking-tight">
       <Hero />
       <AboutUsSection />
 
@@ -38,6 +40,7 @@ const Page = () => {
       <LayoutProject className="md:block hidden"/>
       <BusinessCTASection />
       <ImageMarquee />
+      <Testimonials />
       <FaqSection />
     </div>
   );

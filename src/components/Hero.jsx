@@ -104,7 +104,7 @@ export default function HeroSection() {
       </div> */}
 
       {/* Scroll-triggered CTA (Bottom Left) */}
-      <div className="absolute md:bottom-10 bottom-16 md:left-1/2 left-[45%]  animate-bounce transition-all ease-in-out duration-1000 z-20">
+      <div className="absolute md:bottom-10 bottom-16 md:left-1/2 left-[50%]  animate-bounce transition-all ease-in-out duration-1000 z-20">
         <div className="w-12 h-12 rounded-full border z-20 border-white flex items-center justify-center">
           <span className="text-2xl text-white">↓</span>
         </div>

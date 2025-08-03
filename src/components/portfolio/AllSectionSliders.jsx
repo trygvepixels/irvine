@@ -27,7 +27,7 @@ export default function AllSectionSliders() {
   }, []);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-20 space-y-16">
+    <div className="grid grid-cols-2  ">
       {projects.map((section, idx) => {
         const currentImage = section.images[currentIndexes[idx]];
         const isVisible = fadeStates[idx];
@@ -35,28 +35,30 @@ export default function AllSectionSliders() {
         return (
           <div
             key={section.name}
-            className="flex flex-col md:flex-row items-start gap-6 group"
+            className=" py-8  items-start gap-6 group"
           >
             {/* Section Name */}
-            <div className="md:min-w-[250px]">
-              <h2 className="text-2xl w-60 md:text-3xl font-bold text-gray-900 group-hover:tracking-wide transition-all duration-300">
-                {section.name}
-              </h2>
-              <div className="mt-2 h-[2px] w-12 bg-black group-hover:w-20 transition-all duration-300" />
-            </div>
+           
 
             {/* Image Block */}
-            <div className="relative w-full h-[300px] md:h-[400px] overflow-hidden rounded-2xl shadow-lg border border-gray-200">
+            <div className="relative w-full h-[300px] md:h-[400px] overflow-hidden ro unded-2xl shadow-lg border border-gray-200">
               <img
                 src={currentImage.url}
                 alt={currentImage.text}
-                className={`w-full h-full object-cover transition-opacity duration-300 ease-in-out ${
+                className={`w-full h-full hover:scale-110 transition-all ease-in-out object-cover transitio n-opacity duration-800  ${
                   isVisible ? "opacity-100" : "opacity-0"
                 }`}
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white text-sm md:text-base font-medium backdrop-blur-sm">
                 {currentImage.text}
               </div>
+            </div>
+
+             <div className=" mt-2 ml-8">
+              <h2 className="text-2xl w-  md:text-3xl font-bold text-gray-900 group-hover:tracking-wide transition-all duration-300">
+                {section.name}
+              </h2>
+              <div className="mt-2 h-[2px] w-12 bg-black group-hover:w-20 transition-all duration-300" />
             </div>
           </div>
         );

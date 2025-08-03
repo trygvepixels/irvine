@@ -58,19 +58,7 @@ const ClientMarquee = () => {
           </p>
         </div>
 
-        {/* Marquee Row 1 */}
-        {/* <div className="overflow-hidden whitespace-nowrap mb-6">
-        <div className="inline-block animate-marquee">
-          {[...logos, ...logos].map((logo, index) => (
-            <img
-              key={`top-${index}`}
-              src={` ${logo}`}
-              alt="client"
-                  className="h-16 sm:h-24 md:h-28 lg:h-32 mx-4 sm:mx-6 inline-block transition"
-            />
-          ))}
-        </div>
-      </div> */}
+        
 
         {/* Marquee Row 2 (reverse direction) */}
         <div className="overflow-hidden whitespace-nowrap mb-6">
@@ -85,51 +73,26 @@ const ClientMarquee = () => {
             ))}
           </div>
         </div>
-        {/* Marquee Row 1 */}
-        {/* <div className="overflow-hidden whitespace-nowrap mb-6">
-        <div className="inline-block animate-marquee">
-          {[...logos, ...logos].map((logo, index) => (
-            <img
-              key={`top-${index}`}
-              src={` ${logo}`}
-              alt="client"
-                  className="h-16 sm:h-24 md:h-28 lg:h-32 mx-4 sm:mx-6 inline-block transition"
-            />
-          ))}
-        </div>
-      </div> */}
-
-        {/* Marquee Row 2 (reverse direction) */}
-        {/* <div className="overflow-hidden whitespace-nowrap mb-6">
-        <div className="inline-block animate-marquee-reverse ">
-          {[...logos, ...logos].map((logo, index) => (
-            <img
-              key={`top-${index}`}
-              src={` ${logo}`}
-              alt="client"
-                  className="h-16 sm:h-24 md:h-28 lg:h-32 mx-4 sm:mx-6 inline-block transition"
-            />
-          ))}
-        </div>
-      </div> */}
+         
 
         {/* Inline CSS for animation */}
-        <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-        @keyframes marquee-reverse {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0%); }
-        }
-        .animate-marquee {
-          animation: marquee 90s linear infinite;
-        }
-        .animate-marquee-reverse {
-          animation: marquee-reverse 90s linear infinite;
-        }
-      `}</style>
+       <style>{`
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+  .animate-marquee {
+    animation: marquee 600s linear infinite;
+  }
+  .animate-marquee-reverse {
+    animation: marquee-reverse 30s linear infinite;
+  }
+`}</style>
+
       </div>
     </div>
   );

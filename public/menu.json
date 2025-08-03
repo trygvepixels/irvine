@@ -30,15 +30,7 @@
     ]
   },
  
-  {
-    "label": "References",
-    "href": "/references",
-    "sublinks": [
-      { "name": "Blog", "href": "/blog" },
-      { "name": "Guides", "href": "/guides" },
-      { "name": "Case Studies", "href": "/case-studies" }
-    ]
-  },
+ 
   {
     "label": "Contact",
     "href": "/contact",
