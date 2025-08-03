@@ -82,8 +82,7 @@ export default function CartPage() {
                     <button onClick={() => remove(item._id)} className="hover:underline">
                       Remove
                     </button>
-                    <button className="hover:underline">Save for later</button>
-                  </div>
+                   </div>
                 </div>
 
                 {/* Price */}
