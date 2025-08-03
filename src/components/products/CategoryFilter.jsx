@@ -1,15 +1,41 @@
+"use client";
+import { useSearchParams, useRouter } from "next/navigation";
+
 const categories = [
-  "3D printing", "Banks", "Bollards", "Sources",
-  "Tables", "Waste bins", "Steps of the Way"
+  "Seating",
+  "Lighting",
+  "Casegoods",
+  "Window Treatment",
+  "Art",
+  "Mirrors",
+  "Bed Sets",
+  "Equipment",
 ];
 
 export default function CategoryFilter() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selected = searchParams.get("category");
+
+  const handleClick = (cat) => {
+    const params = new URLSearchParams(searchParams);
+    if (cat === selected) {
+      params.delete("category");
+    } else {
+      params.set("category", cat);
+    }
+    router.push(`?${params.toString()}`);
+  };
+
   return (
-    <div className="flex flex-wrap gap-3">
-      {categories.map((cat, i) => (
+    <div className="flex flex-col gap-2">
+      {categories.map((cat) => (
         <button
-          key={i}
-          className="border border-[#002C52] text-[#002C52] px-3 py-1 text-sm rounded-full hover:bg-blue-100"
+          key={cat}
+          onClick={() => handleClick(cat)}
+          className={`px-3 py-1 text-sm rounded-full border ${
+            selected === cat ? "bg-blue-600 text-white" : "bg-white"
+          }`}
         >
           {cat}
         </button>

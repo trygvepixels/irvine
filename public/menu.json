@@ -7,7 +7,7 @@
   
   {
     "label": "Our Products",
-    "href": "/products",
+    "href": "/product",
     "sublinks": [
        
     ]
@@ -24,9 +24,7 @@
     "label": "About Us",
     "href": "/about",
     "sublinks": [
-      { "name": "Our Story", "href": "/about#story" },
-      { "name": "Team", "href": "/about#team" },
-      { "name": "Vision", "href": "/about#vision" }
+     
     ]
   },
  

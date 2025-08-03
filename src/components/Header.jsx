@@ -1,20 +1,23 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import logo from '@/assets/logo.png';
-import { FiX } from 'react-icons/fi';
-import { BiMenuAltLeft } from 'react-icons/bi';
-import Link from 'next/link';
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import logo from "@/assets/logo.png";
+import { FiX } from "react-icons/fi";
+import { BiMenuAltLeft } from "react-icons/bi";
+import Link from "next/link";
+import { FaOpencart } from "react-icons/fa6";
+import { useCartStore } from "@/lib/cartStore";
 
 export default function Navbar() {
   const [menu, setMenu] = useState([]);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { items } = useCartStore();
 
   useEffect(() => {
-    fetch('/menu.json')
-      .then(res => res.json())
+    fetch("/menu.json")
+      .then((res) => res.json())
       .then(setMenu);
   }, []);
 
@@ -24,7 +27,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <Image src={logo} alt="Logo" width={50} height={40} priority />
-          <span className="text-white text-xl font-semibold">Irvine Hospitality</span>
+          <span className="text-white text-xl font-semibold">
+            Irvine Hospitality
+          </span>
         </Link>
 
         {/* Desktop Menu */}
@@ -36,7 +41,10 @@ export default function Navbar() {
               onMouseLeave={() => setHoveredIndex(null)}
               className="relative"
             >
-              <Link href={item.href || '#'} className="hover:text-[#FF9D31] transition-colors">
+              <Link
+                href={item.href || "#"}
+                className="hover:text-[#FF9D31] transition-colors"
+              >
                 {item.label}
               </Link>
 
@@ -59,10 +67,22 @@ export default function Navbar() {
           ))}
         </ul>
 
+        {/* Cart */}
+
         {/* Contact Button */}
-        <div className="hidden md:block">
+        <div className="hidden md:flex items-center   justify-center  ">
+          <Link href="/cart">
+            <button className="relative cursor-pointer text-white px-5 py-2 rounded-full text-2xl  font-medium transition-all">
+              <FaOpencart />
+              {items.length > 0 && (
+                <span className="absolute top-0 right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                  {items.length}
+                </span>
+              )}
+            </button>
+          </Link>
           <Link href="/contact">
-            <button className="bg-[#FF9D31] hover:bg-[#e8891d] text-white px-5 py-2 rounded-full text-sm font-medium transition-all">
+            <button className="bg-[#FF9D31] cursor-pointer hover:bg-[#e8891d] text-white px-5 py-2 rounded-full text-sm font-medium transition-all">
               Contact
             </button>
           </Link>
@@ -86,7 +106,7 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4 text-base font-medium">
             {menu.map((item, index) => (
               <li key={index}>
-                <Link href={item.href || '#'}>{item.label}</Link>
+                <Link href={item.href || "#"}>{item.label}</Link>
                 {item.sublinks?.length > 0 && (
                   <ul className="ml-4 mt-1 text-sm text-gray-300 space-y-1">
                     {item.sublinks.map((sublink, i) => (

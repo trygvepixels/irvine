@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
 import { connectDB } from "@/lib/mongoose";
 import Order from "@/models/Order";
-import Product from "@/models/Product";
+import Product from "@/models/FurnitureProduct";
 import Link from "next/link";
 
 export default async function DashboardPage() {

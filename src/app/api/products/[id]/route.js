@@ -1,16 +1,22 @@
-import { connectDB } from '@/lib/mongoose'
-import Product from '@/models/Product'
+import { connectDB } from "@/lib/mongoose";
+import { FurnitureProduct } from "@/models/FurnitureProduct";
 
-export async function PUT(req, { params }) {
-  await connectDB()
-  const data = await req.json()
+export async function GET(req) {
+  try {
+    await connectDB();
 
-  const updated = await Product.findByIdAndUpdate(params.id, data, { new: true })
-  return Response.json(updated)
-}
+    const { searchParams } = new URL(req.url);
+    const category = searchParams.get("category");
 
-export async function DELETE(_, { params }) {
-  await connectDB()
-  await Product.findByIdAndDelete(params.id)
-  return Response.json({ success: true })
+    const query = category ? { category } : {};
+
+    const products = await FurnitureProduct.find(query)
+      .select("itemName slug category dimensions images")
+      .lean();
+
+    return Response.json({ success: true, products });
+  } catch (error) {
+    console.error("GET /api/products error:", error);
+    return Response.json({ success: false, message: "Server error" }, { status: 500 });
+  }
 }

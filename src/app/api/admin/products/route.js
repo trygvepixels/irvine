@@ -1,5 +1,5 @@
 import { connectDB } from '@/lib/mongoose';
-import Product from '@/models/Product';
+import Product from '@/models/FurnitureProduct';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 

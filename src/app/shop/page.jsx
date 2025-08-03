@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { connectDB } from "@/lib/mongoose";
-import Product from "@/models/Product";
+import Product from "@/models/FurnitureProduct";
 import ShopPageClient from "@/components/shop/ShopPageClient";
 
 export default async function ShopPage({ searchParams }) {
