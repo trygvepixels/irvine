@@ -2,8 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
 import { connectDB } from "@/lib/mongoose";
 import Order from "@/models/Order";
-import Product from "@/models/FurnitureProduct";
-import Link from "next/link";
+ import Link from "next/link";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -29,7 +28,7 @@ export default async function DashboardPage() {
   // 🔄 Merge image URLs from Product collection
   for (const order of orders) {
     for (const item of order.items) {
-      const product = await Product.findById(item.productId).lean();
+      const product = await FurnitureProduct.findById(item.productId).lean();
       item.image = product?.images?.[0] || "/placeholder.jpg";
     }
   }

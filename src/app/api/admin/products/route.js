@@ -1,7 +1,7 @@
 import { connectDB } from '@/lib/mongoose';
-import Product from '@/models/FurnitureProduct';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
+import { FurnitureProduct } from '@/models/FurnitureProduct';
 
 export async function POST(req) {
   // 🔐 Optional admin protection
@@ -14,7 +14,7 @@ export async function POST(req) {
     const body = await req.json();
     await connectDB();
 
-    const product = await Product.create({
+    const product = await FurnitureProduct.create({
       name: body.name,
       price: Number(body.price),
       stock: Number(body.stock),

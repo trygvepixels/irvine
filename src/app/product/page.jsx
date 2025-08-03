@@ -1,5 +1,5 @@
 import ProductGrid from "@/components/products/ProductGrid";
-import CategoryFilter from "@/components/products/CategoryFilter";
+import CategoryFilterWrapper from "@/components/CategoryFilterWrapper";
 
 export default async function Page({ searchParams }) {
   const category = searchParams?.category || "";
@@ -8,9 +8,8 @@ export default async function Page({ searchParams }) {
   try {
     const res = await fetch(
       `http://localhost:3000/api/products${category ? `?category=${category}` : ""}`,
-      { cache: "no-store" } // important for freshness
+      { cache: "no-store" }
     );
-
     const data = await res.json();
     products = data.products || [];
   } catch (error) {
@@ -18,7 +17,7 @@ export default async function Page({ searchParams }) {
   }
 
   return (
-    <div className="px6 py- ">
+    <div className="px-6 py-6">
       <img
         src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80"
         alt="Hero"
@@ -33,11 +32,12 @@ export default async function Page({ searchParams }) {
         <hr className="border-t border my-8" />
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* <aside>
-            <p className="mb-3 font-semibold">Category</p>
-            <CategoryFilter />
-          </aside> */}
+          {/* Category Filter */}
+          <aside>
+            <CategoryFilterWrapper />
+          </aside>
 
+          {/* Product Grid */}
           <main className="md:col-span-3">
             <ProductGrid products={products} />
           </main>
