@@ -460,7 +460,7 @@ const HorizontalAutoScroll = () => {
           {images.map((image, index) => (
             <div
               key={index}
-              className="flex-shrink-0 w-[500px] h-96 bg-white round ed-lg shadow-lg overflow-hidden transition-transform duration-500 ease-in-out"
+              className="flex-shrink-0 w-[500px] md:h-96 h-80 bg-white round ed-lg shadow-lg overflow-hidden transition-transform duration-500 ease-in-out"
             >
               <Image
                 src={image}

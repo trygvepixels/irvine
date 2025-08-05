@@ -44,9 +44,25 @@ const testimonials = [
   },
 ];
 
+// Custom hook to detect mobile screen size
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  return isMobile;
+}
+
 export default function TestimonialSlider() {
   const [offset, setOffset] = useState(0);
   const containerRef = useRef(null);
+
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -65,7 +81,7 @@ export default function TestimonialSlider() {
   };
 
   return (
-    <section className="py-20 bg-white overflow-hidden">
+    <section className="md:py-20 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-12">
@@ -91,7 +107,7 @@ export default function TestimonialSlider() {
             ref={containerRef}
             className="flex transition-transform duration-700 ease-in-out"
             style={{
-              width: `${(testimonials.length * 100) / 3}%`,
+              width: `${(testimonials.length * 100) / (isMobile ? 1 : 3)}%`,
               transform: getTransform(),
             }}
           >
@@ -100,17 +116,17 @@ export default function TestimonialSlider() {
                 key={i}
                 className="gap-2 flex w-full"
               >
-                <div className="bg-[#002C52] flex mx-2 hover:scale-105 transition-all duration-300 ease-in-out w-full text-white rounded-2xl p-6 shadow-lg h-full flex flex-col justify-between">
+                <div className="bg-[#002C52] flex mx-2 hover:scale-105 transition-all duration-300 ease-in-out md:w-full w-80 text-white rounded-2xl p-6 shadow-lg h-full flex flex-col justify-between">
                   <FaQuoteLeft className="text-[#FF9D31] text-3xl mb-4" />
                   <p className="text-base font-light mb-6">{t.message}</p>
                   <div className="flex items-center gap-4 mt-auto">
-                    <Image
+                    {/* <Image
                       src={t.image}
                       alt={t.name}
                       width={40}
                       height={40}
                       className="rounded-full"
-                    />
+                    /> */}
                     <div>
                       <p className="font-semibold text-sm">{t.name}</p>
                       <p className="text-xs text-gray-300">{t.title}</p>

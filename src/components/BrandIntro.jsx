@@ -10,7 +10,7 @@ export default function BrandIntro() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 bg-[#002C52] text-white flex items-center justify-center"
+      className="md:py-24 pb-10 md:pb-0 bg-[#002C52] text-white flex items-center justify-center"
     >
       <div className="max-w-7xl w-full px-6 grid md:grid-cols-2 items-center gap-12">
         
@@ -24,7 +24,7 @@ export default function BrandIntro() {
             className="mb-4"
             priority
           />
-          <h3 className="text-3xl font-semibold tracking-wide uppercase ">
+          <h3 className="text-3xl mt-4 font-semibold tracking-wide uppercase ">
             Irvine Hospitality Group
           </h3>
         </div>

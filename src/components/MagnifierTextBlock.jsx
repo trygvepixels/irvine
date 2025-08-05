@@ -33,11 +33,11 @@ const MagnifierTextBlock = () => {
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-[ 70vh]  h-[80vh] bg-white overflow-hidden"
+      className="relative w-full min-h-[ 70vh]  md:h-[80vh] bg-white overflow-hidden"
     >
       {/* Magnifier cursor */}
       <div
-        className="pointer-events-none absolute z-50 rounded-full border border-blue-500"
+        className="pointer-events-none md:absolute hidden z-50 rounded-full border border-blue-500"
         style={{
           transform: `translate(${cursor.x - (hoveringText ? 50 : 30)}px, ${cursor.y - (hoveringText ? 50 : 30)}px)`,
           width: hoveringText ? 100 : 60,

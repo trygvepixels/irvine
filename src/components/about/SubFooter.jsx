@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function SubFooter() {
   return (
     <div className="min-h-[50vh] een flex flex-col items-center justify-center bg-[#002C52] text-white text-center px-4">
@@ -7,12 +9,12 @@ export default function SubFooter() {
       </h1>
 
       <div className="mt-8 flex gap-4">
-        <button className="bg-white capitalize text-black font-semibold py-2 px-6 rounded">
+        <Link href='/contact' className="bg-white capitalize text-black font-semibold py-2 px-6 rounded">
           yes
-        </button>
-        <button className="bg-[#FF9D31] capitalize text-white font-semibold py-2 px-6 rounded">
+        </Link>
+        <Link href='/contact' className="bg-[#FF9D31] capitalize text-white font-semibold py-2 px-6 rounded">
           yes, but in Orange
-        </button>
+        </Link>
       </div>
     </div>
   );

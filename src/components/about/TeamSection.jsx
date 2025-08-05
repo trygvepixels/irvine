@@ -13,7 +13,7 @@ export default function TeamSection() {
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-light mb-2">A steering committee,</h2>
         <p className="italic text-xl text-gray-700 mb-12">the reflection of our experience</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
           {teamMembers.map((member, idx) => (
             <TeamCard key={idx} {...member} />
           ))}

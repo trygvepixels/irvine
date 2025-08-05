@@ -54,7 +54,7 @@ export default function AllSectionSliders() {
               </div>
             </div>
 
-             <div className=" mt-2 ml-8">
+             <div className=" mt-2 ml-2 md:ml-0">
               <h2 className="text-2xl w-  md:text-3xl font-bold text-gray-900 group-hover:tracking-wide transition-all duration-300">
                 {section.name}
               </h2>

@@ -56,7 +56,7 @@ const steps = [
 
 export default function ProcessTimeline() {
   return (
-    <section className="bg-[#f9f9f9] py-28 text-[#002C52] font-sans">
+    <section className="bg-[#f9f9f9] md:py-28 py-16 text-[#002C52] font-sans">
       <div className="max-w-7xl mx-auto px-6">
         {/* Title */}
         <div className="text-center mb-20">

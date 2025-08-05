@@ -51,7 +51,7 @@ export default function ContactFormWithVisual() {
             alt="Collaboration"
             width={600}
             height={100}
-            className="w-full h-80 object-cover"
+            className="w-full md:block hidden h-80 object-cover"
           />
         </div>
         <div className="mt-6 flex justify-between items-center bg-white p-4 rounded-xl border shadow-sm">
@@ -133,21 +133,21 @@ export default function ContactFormWithVisual() {
           />
         </div>
 
-        <div className="md:flex items-center justify-between mt-4">
-          <label className="flex items-center text-sm text-gray-700">
+        <div className="md:fle x items-center justify-between mt-4">
+          <label className="flex items-center text-sm text-gray-700 md:mb-4 mb-0">
             <input
               type="checkbox"
               name="agreed"
               checked={form.agreed}
               onChange={handleChange}
-              className="mr-2"
+              className="mr-2 "
             />
             I agree with Terms of Use and Privacy Policy
           </label>
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#FF9D31] hover:bg-[#e8891d] mt-4 md:mt-0 text-white text-sm px-5 py-2 rounded-full transition"
+            className="bg-[#FF9D31]  hover:bg-[#e8891d] mt-4 md:mt-0 text-white text-sm px-5 py-2 w-full  rounded-full transition"
           >
             {loading ? "Sending..." : "Send your Message"}
           </button>

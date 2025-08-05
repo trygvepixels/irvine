@@ -3,11 +3,11 @@ export default function TeamCommunitySection() {
     { value: "4000", label: "COMPLETED PROJECTS" },
     { value: "500", label: "SATISFIED CUSTOMERS" },
     { value: "40", label: "COLLABORATORS" },
-    { value: "100", label: "PEOPLE ON CONSTRUCTION SITES EVERY WEEK" },
+    { value: "100", label: " CONSTRUCTION SITES/WEEK" },
   ];
 
   return (
-    <section className="bg-[#fcfbf8] py-16 px-6">
+    <section className="bg-[#fcfbf8] md:py-16 px-6">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl sm:text-4xl font-light mb-10">
           A team <em className="italic">became a community</em>
@@ -23,14 +23,14 @@ export default function TeamCommunitySection() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
           {stats.map((item, idx) => (
             <div key={idx}>
               <p className="text-3xl sm:text-4xl font-light mb-2">
                 <span className="text-orange-500">+</span>
                 {item.value}
               </p>
-              <p className="text-xs tracking-wide uppercase text-gray-700">
+              <p className=" tracking-wide uppercase text-gray-700">
                 {item.label}
               </p>
             </div>

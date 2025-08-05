@@ -5,11 +5,11 @@ export default async function Page({ searchParams }) {
   const category = searchParams?.category || "";
   let products = [];
 
-  const NEXT_PUBLIC_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+  const NEXT_PUBLIC_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
   try {
     const res = await fetch(
-      `${NEXT_PUBLIC_BASE_URL}/api/products${
+      `http://localhost:3000/api/products${
         category ? `?category=${category}` : ""
       }`,
       { cache: "no-store" }

@@ -136,7 +136,7 @@ export default function EventGalleryCarousel() {
                     {item.caption}
                   </h3>
                   <p className="text-sm text-gray-500">{item.date}</p>
-                  <button
+                  {/* <button
                     onClick={(e) => {
                       e.stopPropagation(); // Prevent carousel click
                       router.push(item.link);
@@ -144,7 +144,7 @@ export default function EventGalleryCarousel() {
                     className="mt-4 inline-block bg-[#FF9D31] hover:bg-[#e8891d] text-white text-sm px-5 py-2 rounded-full font-semibold transition-all duration-200"
                   >
                     View Product
-                  </button>
+                  </button> */}
                 </div>
               </div>
             </div>

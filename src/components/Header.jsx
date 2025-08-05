@@ -106,12 +106,12 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4 text-base font-medium">
             {menu.map((item, index) => (
               <li key={index}>
-                <Link href={item.href || "#"}>{item.label}</Link>
+                <Link href={item.href || "#"} onClick={() => setMobileOpen(false)}>{item.label}</Link>
                 {item.sublinks?.length > 0 && (
                   <ul className="ml-4 mt-1 text-sm text-gray-300 space-y-1">
                     {item.sublinks.map((sublink, i) => (
                       <li key={i}>
-                        <Link href={sublink.href}>{sublink.name}</Link>
+                        <Link href={sublink.href} onClick={() => setMobileOpen(false)}>{sublink.name}</Link>
                       </li>
                     ))}
                   </ul>
@@ -119,7 +119,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="mt-4">
-              <Link href="/contact">
+              <Link href="/contact" onClick={() => setMobileOpen(false)}>
                 <button className="w-full bg-[#FF9D31] py-2 rounded-full text-sm font-semibold">
                   Contact
                 </button>

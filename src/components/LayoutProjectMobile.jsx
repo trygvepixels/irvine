@@ -1,12 +1,17 @@
 'use client';
+import i1 from '@/assets/home-images/i1.png'
+import i2 from '@/assets/home-images/i2.png'
+import i3 from '@/assets/home-images/i3.png'
+import i4 from '@/assets/home-images/i4.png'
+import i5 from '@/assets/home-images/i5.png'
+import i6 from '@/assets/home-images/i6.png'
+import i7 from '@/assets/home-images/i7.png'
+import i8 from '@/assets/home-images/i8.png'
+import Image from 'next/image';
 
 const LayoutProject = () => {
-  const images = [
-    'https://unsplash.it/600/400?image=1027',
-    'https://unsplash.it/600/400?image=1062',
-    'https://unsplash.it/600/400?image=1074',
-    'https://unsplash.it/600/400?image=1084',
-     
+const images = [
+    i1, i2, i3, i4, i5, i6, i7, i8
   ];
 
   const labels = [
@@ -35,7 +40,7 @@ const LayoutProject = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         {images.map((src, index) => (
           <div key={index}>
-            <img
+            <Image
               src={src}
               alt={`img-${index}`}
               className="rounded-lg shadow-md w-full object-cover"

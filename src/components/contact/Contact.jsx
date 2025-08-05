@@ -22,11 +22,11 @@ export default function ContactSection() {
   ];
 
   return (
-    <section className="max-w-7xl mx-auto px-6 py-20">
+    <section className="max-w-7xl mx-auto px-6 md:py-20">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start gap-12">
         <div className="md:w-1/2">
-          <div className="inline-block bg-blue-200 px-4 py-2 rounded-lg text-3xl font-semibold leading-tight text-black">
+          <div className="inline-block md:mt-0 mt-10 bg-blue-200 px-4 py-2 rounded-lg text-3xl font-semibold leading-tight text-black">
             We Would Love to Hear <br /> from You
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function ContactSection() {
       </div>
 
       {/* Contact Cards */}
-      <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:gap-6 gap-2">
         {contactDetails.map((item, idx) => (
           <div
             key={idx}
