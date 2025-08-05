@@ -6,7 +6,7 @@ import logo from '@/assets/logo.png';
 const Footer = () => {
   return (
     <footer className="bg-[#002C52] text-gray-300 px-6 py-12">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
 
         {/* Left Logo + Description */}
         <div className="space-y-6">
@@ -24,7 +24,7 @@ const Footer = () => {
         </div>
 
         {/* Middle Dropdown */}
-        <div>
+        {/* <div>
           <h4 className="font-semibold uppercase text-sm mb-4">
   AROUND THE WORLD
           </h4>
@@ -39,16 +39,22 @@ const Footer = () => {
               ▼
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Link Column */}
         <div>
           <h4 className="font-semibold uppercase text-sm mb-4">Irvine Hospitality Group</h4>
           <ul className="space-y-2 text-sm">
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Join us</a></li>
+            <li><a href="/about">About us</a>
+            
+            </li>
+            <li>
+              <a href="/blogs">Blogs</a>
+            </li>
+
+            {/* <li><a href="#">Join us</a></li>
             <li><a href="#">Press</a></li>
-            <li><a href="#">Blog</a></li>
+            <li><a href="#">Blog</a></li> */}
           </ul>
         </div>
 
